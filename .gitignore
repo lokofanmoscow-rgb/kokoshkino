@@ -1,0 +1,8 @@
+/build/
+/.keys/
+*.apk
+*.keystore
+*.jks
+*.p12
+*.pass
+__pycache__/

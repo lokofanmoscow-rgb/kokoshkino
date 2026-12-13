@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#153639">
+<title>Кокошкино • Прогулка</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="fold" viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="run" viewBox="0 0 24 24"><circle cx="15" cy="4" r="1.7"/><path d="M6 11l2-4 5 1 3 4 4-1M13 8l-3 6 5 2 1 5M3 19l4-1 3-4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3l8 17-8-4-8 4z" fill="currentColor"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+</defs></svg>
+<canvas id="view"></canvas>
+<main id="hud" hidden>
+  <div id="look"></div>
+  <button id="mini" aria-label="Открыть карту"><canvas id="radar" width="270" height="270"></canvas></button>
+  <div id="street" class="glass"></div>
+  <div id="tools">
+    <button id="audio" class="round glass" aria-label="Звуки" aria-pressed="false"><svg><use href="#silent"/></svg></button>
+    <button id="map" class="glass"><svg><use href="#fold"/></svg>Карта <span id="score"></span></button>
+  </div>
+  <div id="goal" class="glass" hidden><svg><use href="#arrow"/></svg><span></span></div>
+  <div id="toast" class="glass" hidden></div>
+  <div id="stick"><div id="nub"></div></div>
+  <button class="round glass" id="sprint" aria-label="Переключить бег" aria-pressed="false"><svg><use href="#run"/></svg></button>
+  <div id="hint" class="glass">Слева ходите · Справа осматривайтесь</div>
+  <small>© OpenStreetMap contributors</small>
+</main>
+<section id="atlas" hidden>
+  <div id="plan"><canvas id="full"></canvas><div id="attribution">© OpenStreetMap contributors · ODbL 1.0<br>openstreetmap.org/copyright</div></div>
+  <div id="sheet">
+    <header><div><h1>Кокошкино</h1><p id="count"></p></div>
+    <button id="closeMap" class="round" aria-label="Закрыть карту"><svg><use href="#close"/></svg></button></header>
+    <div id="places"></div>
+    <footer><button id="guide"><svg><use href="#pin"/></svg><span>Указать путь</span></button><button id="travel">Перенестись</button></footer>
+  </div>
+</section>
+<section id="load"><div class="brand"><svg><use href="#pin"/></svg></div><h1>Кокошкино</h1><p id="loading">Загружаем улицы и дворы…</p></section>
+<script src="vendor/three.min.js"></script>
+<script src="map.js"></script>
+<script src="render.js"></script>
+<script src="facades.js"></script>
+<script src="town.js"></script>
+<script src="game.js"></script>
+</body></html>
